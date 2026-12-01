@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_overlay_pill"
+    android:elevation="8dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <!-- Move Handle -->
+    <TextView
+        android:id="@+id/tvMoveHandle"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:gravity="center"
+        android:text="✥"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+
+    <!-- Play/Execute Script Button -->
+    <Button
+        android:id="@+id/btnOverlayPlay"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:background="#22C55E"
+        android:text="▶"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+    <!-- Voice / Mic Button -->
+    <Button
+        android:id="@+id/btnOverlayVoice"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:background="#3B82F6"
+        android:text="🎤"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+    <!-- Close Button -->
+    <Button
+        android:id="@+id/btnOverlayClose"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:background="#EF4444"
+        android:text="✕"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp" />
+
+</LinearLayout>
