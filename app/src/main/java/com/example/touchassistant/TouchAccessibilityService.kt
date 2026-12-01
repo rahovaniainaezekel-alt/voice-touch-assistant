@@ -108,7 +108,7 @@ class TouchAccessibilityService : AccessibilityService() {
         val nodes = root.findAccessibilityNodeInfosByText(targetText)
 
         if (nodes.isNullOrEmpty()) {
-            showToast("Tsy hita ny soratra: "$targetText"")
+            showToast("Tsy hita: $targetText")
             return false
         }
 
@@ -116,7 +116,7 @@ class TouchAccessibilityService : AccessibilityService() {
             if (node.isClickable) {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
                 vibratePhone(40L)
-                showToast("Nokitihina: "$targetText"")
+                showToast("Nokitihina: $targetText")
                 return true
             } else {
                 var parent = node.parent
@@ -124,7 +124,7 @@ class TouchAccessibilityService : AccessibilityService() {
                     if (parent.isClickable) {
                         parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)
                         vibratePhone(40L)
-                        showToast("Nokitihina: "$targetText"")
+                        showToast("Nokitihina: $targetText")
                         return true
                     }
                     parent = parent.parent
@@ -132,7 +132,7 @@ class TouchAccessibilityService : AccessibilityService() {
                 val bounds = Rect()
                 node.getBoundsInScreen(bounds)
                 clickAt(bounds.centerX().toFloat(), bounds.centerY().toFloat())
-                showToast("Nokitihina (coordinate): "$targetText"")
+                showToast("Nokitihina (coord): $targetText")
                 return true
             }
         }
