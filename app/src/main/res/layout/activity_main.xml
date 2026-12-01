@@ -172,11 +172,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Syntaxe:
-- CLICK_TEXT "Soratra"
-- CLICK X Y
-- SWIPE X1 Y1 X2 Y2 FAHETANANA_MS
-- SLEEP MS"
+                    android:text="@string/script_syntax_help"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -194,9 +190,7 @@
                         android:fontFamily="monospace"
                         android:gravity="top"
                         android:lines="6"
-                        android:text="CLICK_TEXT \"Search\"
-SLEEP 1000
-CLICK 500 800"
+                        android:text="@string/default_script"
                         android:textSize="13sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
