@@ -2,10 +2,14 @@ package com.example.touchassistant
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
+import android.content.Context
 import android.graphics.Path
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -27,12 +31,11 @@ class TouchAccessibilityService : AccessibilityService() {
         instance = this
         isServiceRunning = true
         Log.d("TouchAccessibility", "Accessibility Service Connected")
-        showToast("Touch Assistant efa mandeha!")
+        vibratePhone(50L)
+        showToast("Touch Assistant v2.0 efa mandeha!")
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        // Listening to events if needed for auto-triggers
-    }
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
 
     override fun onInterrupt() {
         Log.d("TouchAccessibility", "Service Interrupted")
@@ -42,6 +45,20 @@ class TouchAccessibilityService : AccessibilityService() {
         super.onDestroy()
         instance = null
         isServiceRunning = false
+    }
+
+    fun vibratePhone(durationMs: Long = 40L) {
+        try {
+            val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator?.vibrate(VibrationEffect.createOneShot(durationMs, VibrationEffect.DEFAULT_AMPLITUDE))
+            } else {
+                @Suppress("DEPRECATION")
+                vibrator?.vibrate(durationMs)
+            }
+        } catch (e: Exception) {
+            Log.e("TouchAccessibility", "Vibrate error", e)
+        }
     }
 
     /**
@@ -54,17 +71,18 @@ class TouchAccessibilityService : AccessibilityService() {
         val stroke = GestureDescription.StrokeDescription(clickPath, 0, durationMs)
         val gesture = GestureDescription.Builder().addStroke(stroke).build()
 
-        dispatchGesture(gesture, object : GestureResultCallback() {
-            override fun onCompleted(gestureDescription: GestureDescription?) {
-                super.onCompleted(gestureDescription)
-                Log.d("TouchAccessibility", "Click completed at ($x, $y)")
-            }
+        vibratePhone(30L)
+        dispatchGesture(gesture, null, null)
+    }
 
-            override fun onCancelled(gestureDescription: GestureDescription?) {
-                super.onCancelled(gestureDescription)
-                Log.w("TouchAccessibility", "Click cancelled at ($x, $y)")
-            }
-        }, null)
+    /**
+     * Kitiho indroa haingana (Double Tap)
+     */
+    fun doubleClickAt(x: Float, y: Float) {
+        clickAt(x, y, 40L)
+        mainHandler.postDelayed({
+            clickAt(x, y, 40L)
+        }, 120L)
     }
 
     /**
@@ -78,6 +96,7 @@ class TouchAccessibilityService : AccessibilityService() {
         val stroke = GestureDescription.StrokeDescription(swipePath, 0, durationMs)
         val gesture = GestureDescription.Builder().addStroke(stroke).build()
 
+        vibratePhone(25L)
         dispatchGesture(gesture, null, null)
     }
 
@@ -89,31 +108,31 @@ class TouchAccessibilityService : AccessibilityService() {
         val nodes = root.findAccessibilityNodeInfosByText(targetText)
 
         if (nodes.isNullOrEmpty()) {
-            showToast("Tsy hita ny soratra: \"$targetText\"")
+            showToast("Tsy hita ny soratra: "$targetText"")
             return false
         }
 
         for (node in nodes) {
             if (node.isClickable) {
                 node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                showToast("Nokitihina ny: \"$targetText\"")
+                vibratePhone(40L)
+                showToast("Nokitihina: "$targetText"")
                 return true
             } else {
-                // Raha ilay ray (parent) no azo kitihina
                 var parent = node.parent
                 while (parent != null) {
                     if (parent.isClickable) {
                         parent.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                        showToast("Nokitihina ny: \"$targetText\"")
+                        vibratePhone(40L)
+                        showToast("Nokitihina: "$targetText"")
                         return true
                     }
                     parent = parent.parent
                 }
-                // Raha tsy azo kitihina mivantana dia kitiho amin'ny toerana misy azy (coordinates)
                 val bounds = Rect()
                 node.getBoundsInScreen(bounds)
                 clickAt(bounds.centerX().toFloat(), bounds.centerY().toFloat())
-                showToast("Nokitihina tamin'ny toerana ny: \"$targetText\"")
+                showToast("Nokitihina (coordinate): "$targetText"")
                 return true
             }
         }
@@ -121,7 +140,7 @@ class TouchAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * Manatanteraka baiko voasoratra (Script Engine)
+     * Manatanteraka baiko voasoratra (Script Engine v2.0)
      */
     fun executeScript(scriptText: String) {
         Thread {
@@ -137,6 +156,11 @@ class TouchAccessibilityService : AccessibilityService() {
                             val y = parts[2].toFloat()
                             mainHandler.post { clickAt(x, y) }
                         }
+                        "DOUBLE_CLICK" -> {
+                            val x = parts[1].toFloat()
+                            val y = parts[2].toFloat()
+                            mainHandler.post { doubleClickAt(x, y) }
+                        }
                         "CLICK_TEXT" -> {
                             val textToFind = line.substringAfter("CLICK_TEXT").trim().removeSurrounding("\"", "\"")
                             mainHandler.post { findAndClickByText(textToFind) }
@@ -149,9 +173,29 @@ class TouchAccessibilityService : AccessibilityService() {
                             val dur = if (parts.size > 5) parts[5].toLong() else 300L
                             mainHandler.post { swipe(sx, sy, ex, ey, dur) }
                         }
+                        "SCROLL_DOWN" -> {
+                            // Swipe up to scroll down
+                            val displayMetrics = resources.displayMetrics
+                            val cx = (displayMetrics.widthPixels / 2).toFloat()
+                            val startY = (displayMetrics.heightPixels * 0.75f)
+                            val endY = (displayMetrics.heightPixels * 0.25f)
+                            mainHandler.post { swipe(cx, startY, cx, endY, 350L) }
+                        }
+                        "SCROLL_UP" -> {
+                            // Swipe down to scroll up
+                            val displayMetrics = resources.displayMetrics
+                            val cx = (displayMetrics.widthPixels / 2).toFloat()
+                            val startY = (displayMetrics.heightPixels * 0.25f)
+                            val endY = (displayMetrics.heightPixels * 0.75f)
+                            mainHandler.post { swipe(cx, startY, cx, endY, 350L) }
+                        }
                         "SLEEP" -> {
                             val duration = parts[1].toLong()
                             Thread.sleep(duration)
+                        }
+                        "VIBRATE" -> {
+                            val dur = if (parts.size > 1) parts[1].toLong() else 50L
+                            mainHandler.post { vibratePhone(dur) }
                         }
                         "BACK" -> {
                             mainHandler.post { performGlobalAction(GLOBAL_ACTION_BACK) }
@@ -160,7 +204,7 @@ class TouchAccessibilityService : AccessibilityService() {
                             mainHandler.post { performGlobalAction(GLOBAL_ACTION_HOME) }
                         }
                     }
-                    Thread.sleep(200) // fiandrasana kely isaky ny baiko
+                    Thread.sleep(200)
                 } catch (e: Exception) {
                     Log.e("TouchAccessibility", "Error executing line: $line", e)
                 }

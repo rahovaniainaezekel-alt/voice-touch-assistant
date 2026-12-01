@@ -4,52 +4,66 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_overlay_pill"
-    android:elevation="8dp"
+    android:elevation="10dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="8dp">
+    android:padding="6dp">
 
     <!-- Move Handle -->
     <TextView
         android:id="@+id/tvMoveHandle"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:gravity="center"
         android:text="✥"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp" />
+        android:textColor="#94A3B8"
+        android:textSize="16sp" />
 
     <!-- Play/Execute Script Button -->
-    <Button
+    <TextView
         android:id="@+id/btnOverlayPlay"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="4dp"
-        android:background="#22C55E"
-        android:text="▶"
-        android:textColor="#FFFFFF"
-        android:textSize="14sp" />
-
-    <!-- Voice / Mic Button -->
-    <Button
-        android:id="@+id/btnOverlayVoice"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="4dp"
-        android:background="#3B82F6"
-        android:text="🎤"
-        android:textColor="#FFFFFF"
-        android:textSize="14sp" />
-
-    <!-- Close Button -->
-    <Button
-        android:id="@+id/btnOverlayClose"
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:layout_marginStart="4dp"
-        android:background="#EF4444"
+        android:background="@drawable/bg_badge_pill"
+        android:gravity="center"
+        android:text="▶"
+        android:textColor="#10B981"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <!-- Voice / Mic Button -->
+    <TextView
+        android:id="@+id/btnOverlayVoice"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/bg_badge_pill"
+        android:gravity="center"
+        android:text="🎤"
+        android:textColor="#3B82F6"
+        android:textSize="15sp" />
+
+    <!-- Minimize / Collapse Button -->
+    <TextView
+        android:id="@+id/btnOverlayMinimize"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="4dp"
+        android:gravity="center"
+        android:text="━"
+        android:textColor="#94A3B8"
+        android:textSize="13sp" />
+
+    <!-- Close Button -->
+    <TextView
+        android:id="@+id/btnOverlayClose"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="2dp"
+        android:gravity="center"
         android:text="✕"
-        android:textColor="#FFFFFF"
-        android:textSize="12sp" />
+        android:textColor="#EF4444"
+        android:textSize="13sp" />
 
 </LinearLayout>

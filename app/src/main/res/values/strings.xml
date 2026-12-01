@@ -1,6 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Voice Touch Assistant</string>
-    <string name="voice_touch_accessibility_desc">Accessibility helper for screen actions and voice commands.</string>
-    <string name="script_syntax_help">Syntax:\n- CLICK_TEXT &quot;Text&quot;\n- CLICK X Y\n- SWIPE X1 Y1 X2 Y2 DUR\n- SLEEP MS</string>
-    <string name="default_script">CLICK_TEXT &quot;Search&quot;\nSLEEP 1000\nCLICK 500 800</string>
+    <string name="app_subtitle">Fikikisana écran sy fanatanterahana baiko mandeha ho azy</string>
+    <string name="accessibility_service_label">Voice Touch Assistant Service</string>
+    <string name="accessibility_service_description">Mamadika baiko feo na script ho kitika (tap), fikitihana mitohy, ary fihetsehana (swipe) eo amin'ny efijerin'ny finday mba hanampiana amin'ny fampiasana azy.</string>
+    <string name="default_script">CLICK_TEXT "Search"&#10;SLEEP 1000&#10;CLICK 500 800</string>
 </resources>

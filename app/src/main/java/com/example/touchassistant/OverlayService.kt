@@ -14,7 +14,6 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import java.util.Locale
@@ -24,6 +23,7 @@ class OverlayService : Service() {
     private var windowManager: WindowManager? = null
     private var overlayView: View? = null
     private var speechRecognizer: SpeechRecognizer? = null
+    private var isMinimized: Boolean = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -53,11 +53,10 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = 100
-            y = 300
+            x = 80
+            y = 260
         }
 
-        // Draggable Handle
         val moveHandle = overlayView?.findViewById<TextView>(R.id.tvMoveHandle)
         var initialX = 0
         var initialY = 0
@@ -83,8 +82,12 @@ class OverlayService : Service() {
             }
         }
 
-        // Buttons
-        overlayView?.findViewById<Button>(R.id.btnOverlayPlay)?.setOnClickListener {
+        val btnPlay = overlayView?.findViewById<TextView>(R.id.btnOverlayPlay)
+        val btnVoice = overlayView?.findViewById<TextView>(R.id.btnOverlayVoice)
+        val btnMinimize = overlayView?.findViewById<TextView>(R.id.btnOverlayMinimize)
+        val btnClose = overlayView?.findViewById<TextView>(R.id.btnOverlayClose)
+
+        btnPlay?.setOnClickListener {
             val service = TouchAccessibilityService.instance
             if (service != null) {
                 val script = MainActivity.currentScript
@@ -95,11 +98,27 @@ class OverlayService : Service() {
             }
         }
 
-        overlayView?.findViewById<Button>(R.id.btnOverlayVoice)?.setOnClickListener {
+        btnVoice?.setOnClickListener {
             startListeningVoice()
         }
 
-        overlayView?.findViewById<Button>(R.id.btnOverlayClose)?.setOnClickListener {
+        // Minimize / Expand toggle
+        btnMinimize?.setOnClickListener {
+            isMinimized = !isMinimized
+            if (isMinimized) {
+                btnPlay?.visibility = View.GONE
+                btnVoice?.visibility = View.GONE
+                btnClose?.visibility = View.GONE
+                btnMinimize.text = "✚"
+            } else {
+                btnPlay?.visibility = View.VISIBLE
+                btnVoice?.visibility = View.VISIBLE
+                btnClose?.visibility = View.VISIBLE
+                btnMinimize.text = "━"
+            }
+        }
+
+        btnClose?.setOnClickListener {
             stopSelf()
         }
 
@@ -150,7 +169,6 @@ class OverlayService : Service() {
 
         Toast.makeText(this, "Voaray: \"$spokenText\"", Toast.LENGTH_SHORT).show()
 
-        // Ohatra: "clique sur profil" na "kitiho settings"
         val cleanText = spokenText.lowercase()
         val target = when {
             cleanText.startsWith("clique sur ") -> spokenText.substring(11).trim()
