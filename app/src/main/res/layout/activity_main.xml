@@ -330,7 +330,7 @@
                     android:fontFamily="monospace"
                     android:gravity="top|start"
                     android:padding="12dp"
-                    android:text="@string/default_script"
+                    
                     android:textColor="@color/text_primary"
                     android:textSize="13sp" />
 
