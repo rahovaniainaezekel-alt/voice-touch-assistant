@@ -122,7 +122,7 @@ class OverlayService : Service() {
                         Toast.makeText(applicationContext, "Tsy nahare feo", Toast.LENGTH_SHORT).show()
                     }
                     override fun onBeginningOfSpeech() {}
-                    override fun onRpmChanged(rmsdB: Float) {}
+                    override fun onRmsChanged(rmsdB: Float) {}
                     override fun onBufferReceived(buffer: ByteArray?) {}
                     override fun onEndOfSpeech() {}
                     override fun onPartialResults(partialResults: android.os.Bundle?) {}
