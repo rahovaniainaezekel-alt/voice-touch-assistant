@@ -14,9 +14,9 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     companion object {
-        var currentScript: String = "CLICK_TEXT \"Search\"
+        var currentScript: String = """CLICK_TEXT "Search"
 SLEEP 1000
-CLICK 500 800"
+CLICK 500 800"""
     }
 
     private lateinit var tvAccessibilityStatus: TextView
